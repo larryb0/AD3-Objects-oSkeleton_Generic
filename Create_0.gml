@@ -1,14 +1,15 @@
+
 image_speed = RATE.STOP;
 
 requestor_id = 0;
 vsp = -1;
 alarm_live = false;
 target = oRed_Onions;
-shopping_list = [oRed_Onions, oLemons, oOranges]
+shopping_list = create_shopping_list_NPC();
 current_item = 0;
 
 state_idle = function () {
-	show_debug_message("IDLE")
+	
 }
 
 state_delay = function () {
@@ -16,7 +17,6 @@ state_delay = function () {
 		alarm[0] = game_get_speed(gamespeed_fps) * 1;
 		alarm_live = true;
 	}
-	show_debug_message("DELAY")
 }
 
 state_shop = function () {
@@ -40,8 +40,6 @@ state_shop = function () {
 	}
 	x += hsp;
 	y += vsp;
-	
-	show_debug_message(string("SHOP"))
 }
 
 state = state_shop;
