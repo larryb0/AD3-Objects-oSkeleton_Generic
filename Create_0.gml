@@ -3,6 +3,7 @@ image_speed = RATE.STOP;
 
 requestor_id = 0;
 vsp = -1;
+hsp = 0;
 alarm_live = false;
 target = oRed_Onions;
 shopping_list = create_shopping_list_NPC();
@@ -39,23 +40,35 @@ state_delay = function () {
 
 state_shop = function () {
 	if (place_meeting(x,y + vsp,oColl_Main)) {
-		vsp = RATE.STOP;	
+		vsp = RATE.STOP;
+		sprite_index = sSkeleton_Up_1;
+		image_index = 0;
+		image_speed = RATE.STOP;
 	}
 	else {
 		vsp = -RATE.DEFAULT;
+		sprite_index = sSkeleton_Up_1;
+		image_speed = RATE.DEFAULT;
 	}
 	if (x != shopping_list[current_item].x) {
 		if (shopping_list[current_item].x < x) {
 			hsp = -RATE.DEFAULT;
+			sprite_index = sSkeleton_Left_1;
+			image_speed = RATE.DEFAULT;
 		}
 		else { 
 			hsp = RATE.DEFAULT;
+			sprite_index = sSkeleton_Right_1;
+			image_speed = RATE.DEFAULT;
 		}
 	}
 	else {
 		if (place_meeting(x,y + vsp, oColl_Main))  {
 			hsp = RATE.STOP;
 			previous_state = "SHOPPING"
+			sprite_index = sSkeleton_Up_1;
+			image_speed = RATE.STOP;
+			image_index = 0;
 			state_switch(state_delay);
 		}
 	}
