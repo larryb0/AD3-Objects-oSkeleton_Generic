@@ -20,6 +20,6 @@ if (previous_state = "CHECKOUT") {
 	alarm_live = false;
 	oShopkeep.money += array_length(shopping_list);
 	previous_state = 0;
-	show_debug_message(string(oShopkeep.money));
+	//show_debug_message(string(oShopkeep.money));
 	state_switch(state_leave);
 }
