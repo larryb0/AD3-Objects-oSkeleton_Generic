@@ -20,13 +20,13 @@ state_idle = function() {
 }
 
 state_leave = function () {
-	move_to(oColl_Shop_Exit,leave_shop);
+	moveto_y(oColl_Shop_Exit,leave_shop);
 	x += hsp;
 	y += vsp;
 }
 
 state_checkout = function () {
-	move_to(oShopkeep,stop_and_checkout);
+	moveto_y(oShopkeep,stop_and_checkout);
 	x += hsp;
 	y += vsp;
 }
@@ -39,98 +39,100 @@ state_delay = function () {
 }
 
 state_shop = function () {
-	if (place_meeting(x,y + vsp,oColl_Main)) {
-		vsp = RATE.STOP;
-		switch (sign(hsp)) {
-			case 1 :
-				sprite_index = sSkeleton_Right_1;
-				image_speed = RATE.DEFAULT;
-			break;
+	moveto_y(shopping_list[current_item],stop_and_take,true);
+	
+	//if (place_meeting(x,y + vsp,oColl_Main)) {
+	//	vsp = RATE.STOP;
+	//	switch (sign(hsp)) {
+	//		case 1 :
+	//			sprite_index = sSkeleton_Right_1;
+	//			image_speed = RATE.DEFAULT;
+	//		break;
 			
-			case -1 :
-				sprite_index = sSkeleton_Left_1;
-				image_speed = RATE.DEFAULT;
-			break;
+	//		case -1 :
+	//			sprite_index = sSkeleton_Left_1;
+	//			image_speed = RATE.DEFAULT;
+	//		break;
 			
-			case 0 : 
-				sprite_index = sSkeleton_Up_1;
-				image_index = 0;
-				image_speed = RATE.STOP;
-			break;
-		}
-		//image_index = 0;
-		//image_speed = RATE.STOP;
-	}
-	else {
-		vsp = -RATE.DEFAULT;
-		sprite_index = sSkeleton_Up_1;
-		image_speed = RATE.DEFAULT;
-	}
-	if (x != shopping_list[current_item].x) {
-		if (shopping_list[current_item].x < x) {
-			hsp = -RATE.DEFAULT;
-			if (!place_meeting(x,y + vsp,oColl_Main)) {
-				sprite_index = sSkeleton_Up_1;
-			}
-			else {
-				switch (sign(hsp)) {
-					case 1 :
-						sprite_index = sSkeleton_Right_1;
-						image_speed = RATE.DEFAULT;
-					break;
+	//		case 0 : 
+	//			sprite_index = sSkeleton_Up_1;
+	//			image_index = 0;
+	//			image_speed = RATE.STOP;
+	//		break;
+	//	}
+	//	//image_index = 0;
+	//	//image_speed = RATE.STOP;
+	//}
+	//else {
+	//	vsp = -RATE.DEFAULT;
+	//	sprite_index = sSkeleton_Up_1;
+	//	image_speed = RATE.DEFAULT;
+	//}
+	//if (x != shopping_list[current_item].x) {
+	//	if (shopping_list[current_item].x < x) {
+	//		hsp = -RATE.DEFAULT;
+	//		if (!place_meeting(x,y + vsp,oColl_Main)) {
+	//			sprite_index = sSkeleton_Up_1;
+	//		}
+	//		else {
+	//			switch (sign(hsp)) {
+	//				case 1 :
+	//					sprite_index = sSkeleton_Right_1;
+	//					image_speed = RATE.DEFAULT;
+	//				break;
 			
-					case -1 :
-						sprite_index = sSkeleton_Left_1;
-						image_speed = RATE.DEFAULT;
-					break;
+	//				case -1 :
+	//					sprite_index = sSkeleton_Left_1;
+	//					image_speed = RATE.DEFAULT;
+	//				break;
 			
-					case 0 : 
-						sprite_index = sSkeleton_Up_1;
-						image_index = 0;
-						image_speed = RATE.STOP;
-					break;
-				}				
-			}
-			image_speed = RATE.DEFAULT;
-		}
-		else { 
-			hsp = RATE.DEFAULT;
-			if (!place_meeting(x,y + vsp,oColl_Main)) {
-				sprite_index = sSkeleton_Up_1;
-			}
-			else {
-				switch (sign(hsp)) {
-					case 1 :
-						sprite_index = sSkeleton_Right_1;
-						image_speed = RATE.DEFAULT;
-					break;
+	//				case 0 : 
+	//					sprite_index = sSkeleton_Up_1;
+	//					image_index = 0;
+	//					image_speed = RATE.STOP;
+	//				break;
+	//			}				
+	//		}
+	//		image_speed = RATE.DEFAULT;
+	//	}
+	//	else { 
+	//		hsp = RATE.DEFAULT;
+	//		if (!place_meeting(x,y + vsp,oColl_Main)) {
+	//			sprite_index = sSkeleton_Up_1;
+	//		}
+	//		else {
+	//			switch (sign(hsp)) {
+	//				case 1 :
+	//					sprite_index = sSkeleton_Right_1;
+	//					image_speed = RATE.DEFAULT;
+	//				break;
 			
-					case -1 :
-						sprite_index = sSkeleton_Left_1;
-						image_speed = RATE.DEFAULT;
-					break;
+	//				case -1 :
+	//					sprite_index = sSkeleton_Left_1;
+	//					image_speed = RATE.DEFAULT;
+	//				break;
 			
-					case 0 : 
-						sprite_index = sSkeleton_Up_1;
-						image_index = 0;
-						image_speed = RATE.STOP;
-					break;
-				}				
-			}
-			image_speed = RATE.DEFAULT;
-			image_speed = RATE.DEFAULT;
-		}
-	}
-	else {
-		if (place_meeting(x,y + vsp, oColl_Main))  {
-			hsp = RATE.STOP;
-			previous_state = "SHOPPING"
-			sprite_index = sSkeleton_Up_1;
-			image_speed = RATE.STOP;
-			image_index = 0;
-			state_switch(state_delay);
-		}
-	}
+	//				case 0 : 
+	//					sprite_index = sSkeleton_Up_1;
+	//					image_index = 0;
+	//					image_speed = RATE.STOP;
+	//				break;
+	//			}				
+	//		}
+	//		image_speed = RATE.DEFAULT;
+	//		image_speed = RATE.DEFAULT;
+	//	}
+	//}
+	//else {
+	//	if (place_meeting(x,y + vsp, oColl_Main))  {
+	//		hsp = RATE.STOP;
+	//		previous_state = "SHOPPING"
+	//		sprite_index = sSkeleton_Up_1;
+	//		image_speed = RATE.STOP;
+	//		image_index = 0;
+	//		state_switch(state_delay);
+	//	}
+	//}
 	x += hsp;
 	y += vsp;
 }
